@@ -76,6 +76,12 @@ app.post("/users", (req, res) => {
     phone
   } = req.body;
 
+  if (!name || !email || !password) {
+    return res
+      .status(400)
+      .json({ success: false, message: "Name, email and password are required" });
+  }
+
   const sql =
     "INSERT INTO Users (name, email, password, phone) VALUES (?, ?, ?, ?)";
 
@@ -89,16 +95,24 @@ app.post("/users", (req, res) => {
     ],
     (err, result) => {
       if (err) {
+        if (err.code === "ER_DUP_ENTRY") {
+          return res
+            .status(409)
+            .json({ success: false, message: "This email is already registered. Please login." });
+        }
+
         console.log("User insert failed:", err);
 
         return res
           .status(500)
-          .send("User registration failed");
+          .json({ success: false, message: "User registration failed" });
       }
 
-      res.send(
-        "User registered successfully!"
-      );
+      res.status(201).json({
+        success: true,
+        message: "User registered successfully!",
+        id: result.insertId
+      });
     }
   );
 });
@@ -117,7 +131,7 @@ app.post("/login", (req, res) => {
   if (!email || !password) {
     return res
       .status(400)
-      .send("Email and password are required");
+      .json({ success: false, message: "Email and password are required" });
   }
 
   const sql =
@@ -135,13 +149,13 @@ app.post("/login", (req, res) => {
 
         return res
           .status(500)
-          .send("Login failed");
+          .json({ success: false, message: "Login failed" });
       }
 
       if (results.length === 0) {
         return res
           .status(401)
-          .send("Invalid email or password");
+          .json({ success: false, message: "Invalid email or password" });
       }
 
       res.status(200).json({

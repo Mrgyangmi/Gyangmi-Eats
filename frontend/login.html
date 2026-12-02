@@ -418,7 +418,9 @@
         });
 
 
-        const data = await response.json();
+        const raw = await response.text();
+        let data;
+        try { data = JSON.parse(raw); } catch { data = { message: raw }; }
 
 
         if (!response.ok) {
