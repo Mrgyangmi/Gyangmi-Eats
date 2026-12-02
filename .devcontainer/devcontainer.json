@@ -8,5 +8,5 @@
     "3000": { "label": "Gyangmi Eats", "onAutoForward": "openBrowser" }
   },
   "postCreateCommand": "npm install",
-  "postAttachCommand": "echo '\\n👉 Run: npm start   (then open the Ports tab → 3000)\\n'"
+  "postAttachCommand": "echo '👉 Run: npm start   (then open the Ports tab, port 3000)'"
 }
