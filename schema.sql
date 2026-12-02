@@ -182,11 +182,11 @@ CREATE TABLE IF NOT EXISTS Coupons (
 
 -- =====================================================
 -- SAMPLE DATA
--- Demo login: demo@gyangmi.eats / demo123
+-- Demo login: owner@gyangmi.eats.com / owner123
 -- =====================================================
 
 INSERT IGNORE INTO Users (id, name, email, password, phone) VALUES
-(1, 'Demo User', 'owner@gyangmi.eats', 'owner123', '09000000000');
+(1, 'Demo User', 'owner@gyangmi.eats.com', 'owner123', '09000000000');
 
 INSERT IGNORE INTO Restaurants (id, name, description, phone, owner_id) VALUES
 (1, 'Mero Mitho Khaza Ghar', 'Veg and Nonveg', '09012345678', 1),
