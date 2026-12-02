@@ -1,0 +1,12 @@
+{
+  "name": "Gyangmi Eats",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Gyangmi Eats", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "npm install",
+  "postAttachCommand": "echo '\\n👉 Run: npm start   (then open the Ports tab → 3000)\\n'"
+}

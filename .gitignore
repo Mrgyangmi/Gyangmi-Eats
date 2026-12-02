@@ -6,3 +6,4 @@ node_modules/
 # database dumps (user data)
 foodgo_dump/
 *.sql
+!schema.sql
