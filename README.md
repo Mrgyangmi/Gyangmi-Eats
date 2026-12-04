@@ -22,3 +22,5 @@ npm start                          # http://localhost:3000
 ```
 
 Never commit `.env`.
+
+Made by [Mrgyangmi](https://github.com/Mrgyangmi)
