@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: gyangmi-eats
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: gyangmi_eats
+      - key: DB_SSL
+        value: "true"
+      - key: STAFF_SECRET
+        generateValue: true
+      - key: OWNER_EMAIL
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Tokyo

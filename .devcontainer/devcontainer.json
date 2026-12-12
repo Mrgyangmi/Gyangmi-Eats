@@ -1,0 +1,35 @@
+{
+  "name": "Gyangmi Eats",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+
+  // Online database (TiDB Cloud). These are not secret.
+  "containerEnv": {
+    "DB_HOST": "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
+    "DB_PORT": "4000",
+    "DB_NAME": "gyangmi_eats",
+    "DB_SSL": "true"
+  },
+
+  // Username and password stay private: GitHub asks for them when you
+  // create the codespace, or you can save them once under
+  // Settings > Secrets and variables > Codespaces.
+  "secrets": {
+    "DB_USER": {
+      "description": "TiDB Cloud username (TiDB > Connect > USERNAME)"
+    },
+    "DB_PASSWORD": {
+      "description": "TiDB Cloud password (the same one you put in Render)"
+    }
+  },
+
+  "postCreateCommand": "npm install",
+  "postAttachCommand": "npm start",
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Gyangmi Eats website",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
